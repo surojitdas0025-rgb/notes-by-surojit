@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "A note uploaded by an admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "uploaderName": { "type": "string" },
+        "uploaderId": { "type": "string" },
+        "uploadDate": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "searchKeywords": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "subject", "fileUrl", "fileName", "uploaderName", "uploaderId", "uploadDate", "likesCount"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a note.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["content", "authorName", "authorId", "createdAt"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "A like on a note.",
+      "type": "object",
+      "properties": {
+        "createdAt": { "type": "number" }
+      },
+      "required": ["createdAt"]
+    }
+  },
+  "firestore": {
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Stored notes."
+    },
+    "/notes/{noteId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments for a particular note."
+    },
+    "/notes/{noteId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/Like" },
+      "description": "Likes (the document ID is the user's ID)."
+    }
+  }
+}
